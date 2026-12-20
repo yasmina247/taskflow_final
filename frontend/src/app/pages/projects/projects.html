@@ -1,0 +1,32 @@
+<div class="header">
+  <h1>Mes projets</h1>
+  <button class="btn-primary" (click)="showForm = !showForm">+ Nouveau projet</button>
+</div>
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+
+@if (showForm) {
+  <div class="new-form">
+    <input type="text" placeholder="Nom du projet" [(ngModel)]="name" />
+    <input type="text" placeholder="Description (facultatif)" [(ngModel)]="description" />
+    <button class="btn-primary" (click)="create()">Créer</button>
+  </div>
+}
+
+<div class="grid">
+  @for (p of projects; track p.id) {
+    <a class="card" [routerLink]="['/projects', p.id, 'board']">
+      <span class="title">{{ p.name }}</span>
+      <span class="desc">{{ p.description }}</span>
+      <div class="bar">
+        <div class="fill" [style.width.%]="progress(p)"></div>
+      </div>
+      <div class="meta">
+        <span>{{ p.done }} / {{ p.total }} tâches terminées</span>
+        <span>{{ progress(p) }} %</span>
+      </div>
+    </a>
+  }
+</div>

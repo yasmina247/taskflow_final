@@ -1,0 +1,96 @@
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" routerLink="/">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#4F46E5" />
+        <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      TaskFlow
+    </a>
+    <nav class="nav">
+      <a href="#apercu" (click)="go($event, 'apercu')">Fonctionnalités</a>
+      <a href="#features" (click)="go($event, 'features')">Équipe</a>
+      <a href="#features" (click)="go($event, 'features')">Avantages</a>
+    </nav>
+    <a class="btn btn-primary" routerLink="/login">Se connecter</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="wrap hero-in">
+      <h1 class="fade d1">Gérez vos projets et tâches <span class="accent">sans friction.</span></h1>
+      <p class="sub fade d2">
+        Un tableau Kanban clair, une équipe synchronisée et un suivi en temps réel,
+        au même endroit.
+      </p>
+      <div class="actions fade d3">
+        <a class="btn btn-primary btn-lg" routerLink="/login">Accéder à mon espace <span class="arrow">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#apercu" (click)="go($event, 'apercu')">Voir la démo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apercu" class="full preview reveal">
+    <div class="preview-head">
+      <p class="hint">Démo : cliquez sur une carte pour la faire avancer d'une colonne.</p>
+      <button type="button" class="link" (click)="reset()">Réinitialiser</button>
+    </div>
+    <div class="board">
+      @for (name of columns; track name; let i = $index) {
+        <div class="col">
+          <div class="col-title">{{ name }} <span class="count">{{ tasksOf(i).length }}</span></div>
+          @for (t of tasksOf(i); track t.id) {
+            <button type="button" class="card-task" (click)="advance(t)">
+              <span class="t-title">{{ t.title }}</span>
+              <span class="t-meta">
+                @if (i === 3) {
+                  <span class="badge done">TERMINÉ</span>
+                } @else {
+                  <span class="badge" [class.high]="t.priority === 'HAUTE'"
+                        [class.mid]="t.priority === 'MOYENNE'"
+                        [class.low]="t.priority === 'BASSE'">{{ t.priority }}</span>
+                }
+                <span class="avatar">{{ t.who }}</span>
+              </span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section id="features" class="full features">
+    <article class="feature reveal" style="--delay: 0ms">
+      <div class="icon">⠿</div>
+      <h3>Simplicité absolue</h3>
+      <p>Glissez-déposez vos tâches d'une colonne à l'autre, définissez des priorités et des dates d'échéance en un clin d'œil.</p>
+    </article>
+    <article class="feature reveal" style="--delay: 120ms">
+      <div class="icon">🔒</div>
+      <h3>Sécurité &amp; Isolation</h3>
+      <p>Authentification JWT, membres gérés par projet et assignation contrôlée : chacun ne voit que ce qui le concerne.</p>
+    </article>
+    <article class="feature reveal" style="--delay: 240ms">
+      <div class="icon">⚡</div>
+      <h3>Suivi en temps réel</h3>
+      <p>Les modifications de l'équipe apparaissent instantanément, avec des indicateurs clairs et la liste des tâches en retard.</p>
+    </article>
+  </section>
+
+  <section id="cta" class="full cta reveal">
+    <h2>Prêt à simplifier votre quotidien&nbsp;?</h2>
+    <p>Créez votre premier projet en quelques secondes.</p>
+    <a class="btn btn-primary btn-lg" routerLink="/login">Accéder à mon espace <span class="arrow">→</span></a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="full footer-in">
+    <span>© {{ year }} TaskFlow</span>
+    <a routerLink="/login">Se connecter</a>
+  </div>
+</footer>

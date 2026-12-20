@@ -1,0 +1,37 @@
+<div class="page">
+  <form class="card" #f="ngForm" (ngSubmit)="submit()">
+    <div class="logo"><span class="logo-icon"></span> TaskFlow</div>
+    <h1>{{ registerMode ? 'Créer un compte' : 'Connexion' }}</h1>
+
+    @if (registerMode) {
+      <label>Nom complet
+        <input type="text" name="fullName" [(ngModel)]="fullName" required autocomplete="name">
+      </label>
+    }
+
+    <label>Email
+      <input type="email" name="email" [(ngModel)]="email" required autocomplete="email">
+    </label>
+
+    <label>Mot de passe
+      <input type="password" name="password" [(ngModel)]="password" required minlength="4"
+             [attr.autocomplete]="registerMode ? 'new-password' : 'current-password'">
+    </label>
+
+    @if (error) {
+      <p class="error" role="alert">{{ error }}</p>
+    }
+
+    <button type="submit" class="btn-primary" [disabled]="f.invalid">
+      {{ registerMode ? 'Créer mon compte' : 'Se connecter' }}
+    </button>
+
+    <button type="button" class="link" (click)="toggle()">
+      {{ registerMode ? 'J’ai déjà un compte' : 'Créer un compte' }}
+    </button>
+
+    @if (!registerMode) {
+      <p class="hint">Compte de test : amine&#64;example.com / 1234</p>
+    }
+  </form>
+</div>

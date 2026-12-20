@@ -1,0 +1,94 @@
+<div class="top">
+  <div>
+    <h1>{{ projectName }}</h1>
+    <span class="sub">Tableau Kanban · mise à jour en temps réel</span>
+  </div>
+  <button class="btn-primary" (click)="openForm()">+ Nouvelle tâche</button>
+</div>
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+
+<div class="board" cdkDropListGroup>
+  @for (col of columns; track col.status) {
+    <section class="column">
+      <div class="col-header">
+        <span>{{ col.title }}</span>
+        <span>{{ col.tasks.length }}</span>
+      </div>
+
+      <div class="list" cdkDropList
+           [cdkDropListData]="col.tasks"
+           (cdkDropListDropped)="drop($event, col)">
+        @for (t of col.tasks; track t.id) {
+          <div class="card" cdkDrag>
+            <span [class]="'tag ' + t.priority">{{ priorityLabel(t.priority) }}</span>
+            <span class="card-title">{{ t.title }}</span>
+            <div class="card-footer">
+              <span>{{ t.dueDate | date:'dd/MM' }}</span>
+              <div class="footer-right">
+                <button type="button" class="edit" (click)="openEdit(t)">Modifier</button>
+                @if (t.assignee) {
+                  <span class="avatar">{{ initials(t.assignee.fullName) }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>
+
+@if (showForm) {
+  <div class="overlay" (click)="closeForm()">
+    <form class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+          (click)="$event.stopPropagation()" (ngSubmit)="save()">
+      <h2 id="modal-title">{{ editingTask ? 'Modifier la tâche' : 'Nouvelle tâche' }}</h2>
+
+      <label>Titre
+        <input type="text" name="title" [(ngModel)]="form.title" required autofocus>
+      </label>
+
+      <div class="row">
+        <label>Priorité
+          <select name="priority" [(ngModel)]="form.priority">
+            <option value="HIGH">Haute</option>
+            <option value="MEDIUM">Moyenne</option>
+            <option value="LOW">Basse</option>
+          </select>
+        </label>
+
+        <label>Colonne
+          <select name="status" [(ngModel)]="form.status">
+            <option value="TODO">À faire</option>
+            <option value="IN_PROGRESS">En cours</option>
+            <option value="IN_REVIEW">En revue</option>
+            <option value="DONE">Terminé</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Assigné à
+          <select name="assignee" [(ngModel)]="form.assigneeId">
+            <option [ngValue]="null">Non assigné</option>
+            @for (m of members; track m.id) {
+              <option [value]="m.id">{{ m.fullName }}</option>
+            }
+          </select>
+        </label>
+
+        <label>Date limite
+          <input type="date" name="dueDate" [(ngModel)]="form.dueDate">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" (click)="closeForm()">Annuler</button>
+        <button type="submit" class="btn-primary">{{ editingTask ? 'Enregistrer' : 'Créer' }}</button>
+      </div>
+    </form>
+  </div>
+}

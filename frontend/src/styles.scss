@@ -1,0 +1,39 @@
+:root {
+  --bg: #F5F6FA;
+  --surface: #fff;
+  --border: #E6E8F0;
+  --primary: #4F46E5;
+  --primary-soft: #EEF0FF;
+  --text: #1F2433;
+  --muted: #5B6277;
+  --column: #EBEDF5;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}

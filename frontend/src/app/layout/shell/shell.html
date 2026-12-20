@@ -1,0 +1,23 @@
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo-img" src="logo.svg" alt="TaskFlow" width="34" height="34" /> TaskFlow
+    </div>
+
+    <a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Projets</a>
+
+    @if (projectId(); as id) {
+      <a [routerLink]="['/projects', id, 'board']" routerLinkActive="active">Tableau Kanban</a>
+      <a [routerLink]="['/projects', id, 'dashboard']" routerLinkActive="active">Dashboard</a>
+      <a [routerLink]="['/projects', id, 'team']" routerLinkActive="active">Équipe</a>
+    }
+
+    <div class="user">
+      @if (auth.currentUser(); as u) {
+        <span class="user-name">{{ u.fullName }}</span>
+      }
+      <button type="button" class="logout" (click)="logout()">Se déconnecter ➜</button>
+    </div>
+  </aside>
+  <main class="content"><router-outlet /></main>
+</div>

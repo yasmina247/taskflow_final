@@ -1,0 +1,9 @@
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-icon"></span> TaskFlow</div>
+    <a routerLink="/projects" routerLinkActive="active">Projets</a>
+    <a routerLink="/projects/1/board" routerLinkActive="active">Tableau Kanban</a>
+    <a routerLink="/projects/1/dashboard" routerLinkActive="active">Dashboard</a>
+  </aside>
+  <main class="content"><router-outlet /></main>
+</div>
